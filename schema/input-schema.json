@@ -1,0 +1,30 @@
+{
+  "title": "Crozdesk Software Scraper - SaaS Product Data Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "searchUrls": {
+      "title": "Search URLs",
+      "type": "array",
+      "description": "Directory, search or category URLs to scrape.",
+      "editor": "stringList",
+      "default": [
+        "https://crozdesk.com/"
+      ],
+      "prefill": [
+        "https://crozdesk.com/"
+      ]
+    },
+    "maxResults": {
+      "title": "Max results per URL",
+      "type": "integer",
+      "description": "Maximum rows to return for each input URL.",
+      "default": 25,
+      "prefill": 10,
+      "minimum": 1,
+      "maximum": 1000,
+      "editor": "number"
+    }
+  },
+  "required": []
+}

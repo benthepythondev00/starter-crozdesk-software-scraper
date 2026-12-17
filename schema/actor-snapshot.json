@@ -1,0 +1,55 @@
+{
+  "actor": {
+    "id": "TcEOIa1KnxrnekT7k",
+    "fullName": "benthepythondev/crozdesk-software-scraper",
+    "title": "Crozdesk Software Scraper - SaaS Product Data",
+    "url": "https://apify.com/benthepythondev/crozdesk-software-scraper"
+  },
+  "pricing": {
+    "apify-actor-start": {
+      "FREE": 5e-05,
+      "BRONZE": 4.5e-05,
+      "SILVER": 4.25e-05,
+      "GOLD": 4e-05,
+      "PLATINUM": 3.75e-05,
+      "DIAMOND": 3.5e-05
+    },
+    "apify-default-dataset-item": {
+      "FREE": 0.0025,
+      "BRONZE": 0.00225,
+      "SILVER": 0.002125,
+      "GOLD": 0.002,
+      "PLATINUM": 0.001875,
+      "DIAMOND": 0.00175
+    }
+  },
+  "storeOffer": "from $2.00 / 1,000 results",
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 3600,
+    "memoryMbytes": 4096
+  },
+  "latestBuild": {
+    "buildId": "soiFKVlWX5vtRuTin",
+    "buildNumber": "1.0.6",
+    "finishedAt": "2026-09-11T08:57:48.214Z",
+    "status": "SUCCEEDED"
+  },
+  "sampleRun": {
+    "runId": "dmywC99y9JrMOPDii",
+    "datasetId": "6Na5TjhY73EXdSG3s",
+    "input": {
+      "searchUrls": [
+        "https://crozdesk.com/"
+      ],
+      "maxResults": 3
+    },
+    "startedAt": "2026-12-17T03:38:07.954Z",
+    "finishedAt": "2026-12-17T03:38:11.469Z",
+    "status": "SUCCEEDED",
+    "buildId": "soiFKVlWX5vtRuTin",
+    "buildNumber": "1.0.6",
+    "rows": 3
+  },
+  "verifiedAt": "2026-12-17"
+}

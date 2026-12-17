@@ -1,0 +1,53 @@
+# Crozdesk Software Scraper Starter
+
+> Zero-dependency Python and Node.js CLI starter for the Crozdesk Software Scraper Apify Actor. Exports Crozdesk homepage software review cards as structured JSON with source, kind, index, title, url, description, review_excerpt, input_url, source_url plus derived software_slug, canonical_url, description_present, review_excerpt_present, review_excerpt_length and run totals. Live sample run returned 3 rows on 2026-12-17.
+
+## Quick facts
+
+- Product: https://apify.com/benthepythondev/crozdesk-software-scraper
+- Endpoint: POST https://api.apify.com/v2/acts/benthepythondev~crozdesk-software-scraper/run-sync-get-dataset-items
+- Auth: Authorization: Bearer $APIFY_TOKEN (free token at https://console.apify.com/settings/integrations)
+- Price on Free plan: $0.00005 Actor Start per GB of memory (minimum one event) plus $0.0025 per result ($2.50 per 1,000 results); Bronze $0.00225; Silver $0.002125; Gold $0.002 ($2.00 per 1,000 from the Store page); Platinum $0.001875; Diamond $0.00175
+- Limits: searchUrls is an array of page URLs (default and prefill ["https://crozdesk.com/"]); maxResults is per URL from 1 to 1000 (schema default 25, prefill 10, CLI default 3)
+- Source: reads each supplied Crozdesk page over plain HTTP; extracts `div.review-excerpt` cards with `a.cus_home-app-name` links to `https://crozdesk.com/software/<slug>`; no login, JavaScript execution or proxied browser
+- Behavior: description stays null because homepage cards carry community review excerpts rather than product summaries; review_excerpt keeps the source wording and ellipsis; duplicate item URLs are removed within one response; a failed page fails the run while earlier rows remain
+- Output: source, kind, index, title, url, description, review_excerpt, input_url, source_url
+- Derived fields: software_slug, canonical_url, description_present, review_excerpt_present, review_excerpt_length, records_returned, unique_software_urls, unique_software_slugs, described_count, review_excerpt_count, missing_review_excerpt_count, average_review_excerpt_length, longest_review_excerpt_length, input_url_count
+- Last verified: 2026-12-17 against live actor TcEOIa1KnxrnekT7k, build 1.0.6, live run dmywC99y9JrMOPDii
+
+## Files
+
+- python/crozdesk_software_cli.py: Python 3.9+ CLI, zero dependencies
+- node/crozdesk_software_cli.mjs: Node.js 18+ CLI, zero dependencies
+- examples/sample-input.json: sample input
+- examples/sample-output.json: three real rows from live run dmywC99y9JrMOPDii on 2026-12-17
+- skills/crozdesk-software-scraper-starter/SKILL.md: Agent Skill for coding assistants
+- schema/: input, dataset, output and actor snapshot JSON
+- docs/starter-research.md: live pricing, adjacent listings, source behavior and verification notes
+- tests/test_starter.py: offline unit tests
+
+## Example input
+
+{"searchUrls":["https://crozdesk.com/"],"maxResults":3}
+
+## Output fields
+
+source, kind, index, title, url, description, review_excerpt, input_url, source_url. The starter adds software_slug, canonical_url, description_present, review_excerpt_present, review_excerpt_length, records_returned, unique_software_urls, unique_software_slugs, described_count, review_excerpt_count, missing_review_excerpt_count, average_review_excerpt_length, longest_review_excerpt_length and input_url_count.
+
+## Example commands
+
+python3 python/crozdesk_software_cli.py --urls https://crozdesk.com/ --max-results 3 --output software.json --csv software.csv
+node node/crozdesk_software_cli.mjs --urls https://crozdesk.com/ --max-results 5 --output software.json --csv software.csv
+python3 python/crozdesk_software_cli.py --dry-run
+
+## Cost rule
+
+The starter sends maxTotalChargeUsd equal to ceil(memory / 1024) * $0.00005 + len(searchUrls) * maxResults * $0.0025 and requests memory=512. With the default input (1 URL, maxResults=3) the worst-case cap is $0.00755; maxResults=20 on one URL caps at $0.05005; two URLs with maxResults=10 also caps at $0.05005; maxResults=1000 on one URL caps at $2.50005. Because maxResults applies per URL, the cap scales with the number of URLs. Apify charges only for rows actually saved. Use --dry-run to inspect the request before spending.
+
+## Data rights
+
+Crozdesk's public homepage answers HTTP 200 and its robots.txt allows general crawling while disallowing query, sort and query-form paths (https://crozdesk.com/robots.txt). No explicit open-data license was found on the checked public pages, so keep source attribution, source_url, input_url and the observation time with reused excerpts and check current Crozdesk terms before redistributing text. The Actor reads public HTML without signing in or bypassing access controls.
+
+## Attribution
+
+Product: https://apify.com/benthepythondev/crozdesk-software-scraper. Data source: https://crozdesk.com/ and https://crozdesk.com/robots.txt. Independent MIT-licensed starter, not an official Crozdesk or Apify product.

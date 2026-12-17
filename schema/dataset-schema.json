@@ -1,0 +1,119 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "description": "Primary fields for Crozdesk Software Scraper - SaaS Product Data.",
+      "transformation": {
+        "fields": [
+          "title",
+          "url",
+          "description",
+          "review_excerpt",
+          "source",
+          "kind",
+          "index",
+          "input_url",
+          "source_url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "url": {
+            "label": "Url",
+            "format": "link"
+          },
+          "description": {
+            "label": "Description",
+            "format": "text"
+          },
+          "source": {
+            "label": "Source",
+            "format": "text"
+          },
+          "kind": {
+            "label": "Kind",
+            "format": "text"
+          },
+          "index": {
+            "label": "Index",
+            "format": "number"
+          },
+          "input_url": {
+            "label": "Input Url",
+            "format": "link"
+          },
+          "source_url": {
+            "label": "Source Url",
+            "format": "link"
+          },
+          "review_excerpt": {
+            "label": "Review excerpt",
+            "format": "text"
+          }
+        }
+      }
+    }
+  },
+  "fields": {
+    "type": "object",
+    "properties": {
+      "title": {
+        "type": "string",
+        "description": "Name shown on the individual source card."
+      },
+      "url": {
+        "type": "string",
+        "description": "Absolute URL of the individual source item."
+      },
+      "description": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Product summary; null for the homepage community-review cards."
+      },
+      "source": {
+        "type": "string"
+      },
+      "kind": {
+        "type": "string"
+      },
+      "index": {
+        "type": "integer"
+      },
+      "input_url": {
+        "type": "string",
+        "description": "Original requested page URL."
+      },
+      "source_url": {
+        "type": "string",
+        "description": "Final fetched page URL after redirects."
+      },
+      "company": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Creator byline when the source supplies one; not a verified legal-company identity."
+      },
+      "raw": {
+        "type": "object",
+        "description": "Original source record if the input response was structured JSON.",
+        "additionalProperties": true
+      },
+      "review_excerpt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Community review snippet from this software card, not a product summary or complete review."
+      }
+    }
+  }
+}
